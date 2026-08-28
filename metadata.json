@@ -1,0 +1,11 @@
+{
+  "name": "Remix NER Smart Logistics Intelligence Platform",
+  "description": "Government-oriented AI-powered disaster-aware logistics, route health scoring, and GIS intelligence platform for the North Eastern Region of India.",
+  "requestFramePermissions": [
+    "geolocation",
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

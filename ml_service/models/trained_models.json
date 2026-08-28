@@ -1,0 +1,91 @@
+{
+  "weights": {
+    "landslide": {
+      "intercept": 2.5,
+      "slope_angle_deg": 38.0,
+      "rainfall_24h_mm": 32.0,
+      "soil_saturation_idx": 24.0,
+      "hist_landslide_freq": 14.0,
+      "seismic_index": 8.0,
+      "road_elevation_m": 4.0,
+      "interaction_slope_soil": 12.0
+    },
+    "flood": {
+      "intercept": 3.0,
+      "river_level_m": 42.0,
+      "rainfall_24h_mm": 38.0,
+      "drainage_capacity_pct": -28.0,
+      "soil_saturation_idx": 18.0,
+      "road_degradation_pct": 8.0
+    },
+    "road_disruption": {
+      "intercept": 1.5,
+      "landslide_weight": 0.52,
+      "flood_weight": 0.48,
+      "road_degradation_pct": 18.0,
+      "traffic_density_vph": 12.0,
+      "road_width_m": -8.0
+    },
+    "delay": {
+      "base_delay": 5.0,
+      "disruption_multiplier": 3.2,
+      "traffic_multiplier": 0.08,
+      "extreme_hazard_penalty": 180.0
+    }
+  },
+  "metrics": {
+    "model_name": "NER Disruption Risk Gradient Baseline Model",
+    "version": "1.4.0",
+    "training_samples_count": 1200,
+    "validation_samples_count": 300,
+    "overall_accuracy_pct": 58.7,
+    "r2_score": 0.88,
+    "landslide_accuracy_pct": 86.7,
+    "landslide_rmse": 5.6,
+    "flood_accuracy_pct": 48.0,
+    "flood_rmse": 14.79,
+    "disruption_prob_rmse": 13.65,
+    "delay_rmse_mins": 107.1,
+    "delay_mae_mins": 89.1,
+    "confusion_matrix": {
+      "OPEN": {
+        "OPEN": 0,
+        "DELAY_LIKELY": 3,
+        "CRITICAL_HAZARD": 0,
+        "BLOCKED": 0
+      },
+      "DELAY_LIKELY": {
+        "OPEN": 0,
+        "DELAY_LIKELY": 35,
+        "CRITICAL_HAZARD": 89,
+        "BLOCKED": 0
+      },
+      "CRITICAL_HAZARD": {
+        "OPEN": 0,
+        "DELAY_LIKELY": 0,
+        "CRITICAL_HAZARD": 46,
+        "BLOCKED": 32
+      },
+      "BLOCKED": {
+        "OPEN": 0,
+        "DELAY_LIKELY": 0,
+        "CRITICAL_HAZARD": 0,
+        "BLOCKED": 95
+      }
+    },
+    "is_demo_data": true,
+    "features_evaluated": [
+      "rainfall_24h_mm",
+      "soil_saturation_idx",
+      "slope_angle_deg",
+      "river_level_m",
+      "hist_landslide_freq",
+      "road_elevation_m",
+      "drainage_capacity_pct",
+      "road_degradation_pct",
+      "traffic_density_vph",
+      "road_width_m",
+      "seismic_index"
+    ]
+  }
+}
